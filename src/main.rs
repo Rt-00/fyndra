@@ -1,5 +1,10 @@
 use std::process;
 
+use fyndra::{
+    progress::SpinnerReporter,
+    searcher::{FileSearcher, SearchConfig},
+};
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
 
@@ -8,4 +13,19 @@ fn main() {
         eprintln!("Example: {} /home/user .rs", args[0]);
         process::exit(1);
     }
+
+    let root = &args[1];
+    let pattern = &args[2];
+
+    let config = match SearchConfig::new(root, pattern.as_str()) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("Error: {}", e);
+            process::exit(1);
+        }
+    };
+
+    println!("🔍 Searching for '{}' in '{}'...\n", pattern, root);
+
+    let searcher = FileSearcher::new(config, SpinnerReporter::new());
 }
