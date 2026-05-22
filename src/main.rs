@@ -28,4 +28,15 @@ fn main() {
     println!("🔍 Searching for '{}' in '{}'...\n", pattern, root);
 
     let searcher = FileSearcher::new(config, SpinnerReporter::new());
+    let results = searcher.run();
+
+    if results.is_empty() {
+        println!("\nNo files found matching '{}'.", pattern);
+    } else {
+        println!("\n📄 Results:");
+        for path in &results {
+            println!("  {}", path.display());
+        }
+        println!("\n✅ Found {} file(s).", results.len());
+    }
 }
